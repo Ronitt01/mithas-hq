@@ -1,0 +1,6 @@
+{
+  "name": "MithasHQ",
+  "description": "The Operating System for Sweet Shops - Multi-Tenant ERP & Demand Forecasting Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

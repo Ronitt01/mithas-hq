@@ -1,0 +1,151 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Tenant {
+  id        String   @id
+  name      String
+  gst       String
+  address   String
+  phone     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users       User[]
+  products    Product[]
+  inventory   InventoryItem[]
+  production  ProductionLog[]
+  customers   Customer[]
+  ledger      LedgerEntry[]
+  payments    PaymentLog[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // Hashed password
+  name      String
+  role      String   // Owner, Manager, Cashier, Production Staff, Delivery Staff
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Product {
+  id           String   @id
+  name         String
+  category     String
+  unit         String   // e.g. kg, Litres, pieces
+  costPrice    Float
+  sellingPrice Float
+  stock        Float    @default(0)
+  tenantId     String
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model InventoryItem {
+  id           String   @id
+  name         String
+  category     String   // Raw Material, Packaging
+  quantity     Float
+  unit         String
+  reorderLevel Float
+  expiryDate   String?  // Optional expiry date text
+  tenantId     String
+  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ProductionLog {
+  id             String   @id
+  productId      String
+  productName    String
+  plannedQty     Float
+  actualQty      Float    @default(0)
+  unit           String
+  productionCost Float
+  productionDate String
+  category       String   // Sweet Production, Milk Production, etc
+  status         String   // Planned, Cooking, Setting, Done
+  tenantId       String
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Customer {
+  id             String   @id
+  restaurantName String
+  contactPerson  String
+  phone          String
+  address        String
+  gst            String   @default("NOT_FOUND")
+  creditLimit    Float
+  creditDays     Int
+  tenantId       String
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  ledgerEntries  LedgerEntry[]
+
+  @@index([tenantId])
+}
+
+model LedgerEntry {
+  id                String   @id
+  customerId        String
+  customerName      String
+  itemName          String
+  quantity          Float
+  unit              String
+  rate              Float
+  amount            Float
+  outstandingAmount Float
+  date              String
+  paymentStatus     String   // Unpaid, Partial, Paid
+  tenantId          String
+  tenant            Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer          Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  payments          PaymentLog[]
+
+  @@index([tenantId])
+  @@index([customerId])
+}
+
+model PaymentLog {
+  id            String      @id
+  ledgerEntryId String
+  amount        Float
+  paymentMethod String      // UPI, Cash, Bank Transfer, Cheque
+  date          String
+  tenantId      String
+  tenant        Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  ledgerEntry   LedgerEntry @relation(fields: [ledgerEntryId], references: [id], onDelete: Cascade)
+  customerName  String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([ledgerEntryId])
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MithasHQ | Offline Mode</title>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #fafafa;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 480px;
+      border: 1px solid #27272a;
+      background-color: #09090b;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      color: #000000;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 900;
+      border-radius: 8px;
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: #a1a1aa;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 24px 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(249, 115, 22, 0.1);
+      color: #f97316;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn {
+      background-color: #ffffff;
+      color: #09090b;
+      border: none;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover {
+      background-color: #e4e4e7;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #71717a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">M</div>
+    <div>
+      <span class="badge">Offline Status</span>
+    </div>
+    <h1>MithasHQ is currently Offline</h1>
+    <p>
+      We detected you are disconnected from the network. Because of MithasHQ's built-in offline engine, your existing cached data and local business records are safe.
+    </p>
+    <button class="btn" onclick="window.location.reload()">Retry Connection</button>
+    <div class="footer">
+      MithasHQ — The Operating System for Sweet Shops
+    </div>
+  </div>
+</body>
+</html>
